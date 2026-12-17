@@ -1,4 +1,4 @@
-# LXRXXL ZYNTH v0.2.0
+# LXRXXL ZYNTH v0.2.3
 
 ![LXRXXL ZYNTH, the front panel](docs/img/panel.png)
 
@@ -97,6 +97,159 @@ The installer:
 
 Load **LXRXXL ZYNTH** (L'Cronx) as a plugin instrument. `uninstall.sh` removes it. INSTALL.md in the zip has
 the manual steps.
+
+## MIDI control
+
+Every parameter can be moved by MIDI from a controller, a sequencer or the AXiS phone app, with no MIDI Learn. Any MIDI channel the track receives works.
+
+- **CC 20-27** move the first panel's Q-Links:
+
+| CC | Parameter |
+|---|---|
+| CC 20 | STEP RND AMT |
+| CC 21 | DRY/WET |
+| CC 22 | DELAY TIME |
+| CC 23 | SELECT/GATE |
+| CC 24 | BACK/NOTE |
+| CC 25 | CHAOS |
+| CC 26 | SHIFT MIX |
+| CC 27 | SOUND RND AMT |
+
+- **NRPN** reaches every parameter: NRPN number = the parameter's number below (CC 99 = number ÷ 128, CC 98 = number mod 128, then the value on CC 6, fine on CC 38). The numbers never change between versions.
+
+<details><summary>NRPN numbers</summary>
+
+| NRPN | Parameter | Key |
+|---|---|---|
+| 0 | DRIVE | `drive` |
+| 1 | DETUNE | `detune` |
+| 2 | DECAY | `vca_env` |
+| 3 | VCF ENV | `vcf_env` |
+| 4 | RESONANCE | `resonance` |
+| 5 | CUTOFF | `cutoff` |
+| 6 | FM LVL | `fm_lvl` |
+| 7 | SUB LVL | `sub_lvl` |
+| 8 | NOISE LVL | `noise_lvl` |
+| 9 | MOD RATE | `lfo_rate` |
+| 10 | MOD DEPTH | `lfo_lvl` |
+| 11 | ENV/CV LVL | `env_cv` |
+| 12 | WAVE | `wave` |
+| 13 | FILTER | `fmode` |
+| 14 | VOICE | `voice` |
+| 15 | VOICE CTRL 1 | `v1` |
+| 16 | VOICE CTRL 2 | `v2` |
+| 17 | VOICE CTRL 3 | `v3` |
+| 18 | VOICE CTRL 4 | `v4` |
+| 19 | VOICE CTRL 5 | `v5` |
+| 20 | VOICE CTRL 6 | `v6` |
+| 21 | FM RATIO | `fm_ratio` |
+| 22 | DRIVE POS | `drive_pos` |
+| 23 | CURVE | `curve` |
+| 24 | ACCENT | `acc_amt` |
+| 25 | SWEEP | `acc_sweep` |
+| 26 | SLIDE TIME | `slide_time` |
+| 27 | VCF ATK | `vcf_atk` |
+| 28 | VCF DEC | `vcf_dec` |
+| 29 | ATTACK | `vca_atk` |
+| 30 | PITCH DEC | `pitch_dec` |
+| 31 | LEVEL | `level` |
+| 32 | PAN | `pan` |
+| 33 | FILTER MODEL | `fmodel` |
+| 34 | KEY TRACK | `keytrack` |
+| 35 | SWARM MODE | `sw_mode` |
+| 36 | SWARM RATE | `sw_rate` |
+| 37 | SWARM MIX | `sw_mix` |
+| 38 | MOD WAVE | `mod_wave` |
+| 39 | MOD DEST | `mod_dest` |
+| 40 | MOD SYNC | `mod_sync` |
+| 41 | RELEASE | `vca_rel` |
+| 42 | SELECT/GATE | `sel` |
+| 43 | BACK/NOTE | `note` |
+| 44 | DELAY TIME | `dly_time` |
+| 45 | DELAY IN LVL | `dly_in` |
+| 46 | FEEDBACK | `dly_fb` |
+| 47 | DRY/WET | `dly_wet` |
+| 48 | DELAY MODE | `dly_mode` |
+| 49 | GATE/DUCK | `gd_mode` |
+| 50 | DEPTH | `gd_depth` |
+| 51 | HOLD | `gd_hold` |
+| 52 | ATTACK | `gd_atk` |
+| 53 | RELEASE | `gd_rel` |
+| 54 | DUCK MIDI CH | `gd_ch` |
+| 55 | TRACK | `track` |
+| 120 | LEVEL 1 | `mix_lvl1` |
+| 121 | LEVEL 2 | `mix_lvl2` |
+| 122 | LEVEL 3 | `mix_lvl3` |
+| 123 | LEVEL 4 | `mix_lvl4` |
+| 124 | LEVEL 5 | `mix_lvl5` |
+| 125 | LEVEL 6 | `mix_lvl6` |
+| 126 | LEVEL 7 | `mix_lvl7` |
+| 127 | LEVEL 8 | `mix_lvl8` |
+| 128 | PAN 1 | `mix_pan1` |
+| 129 | PAN 2 | `mix_pan2` |
+| 130 | PAN 3 | `mix_pan3` |
+| 131 | PAN 4 | `mix_pan4` |
+| 132 | PAN 5 | `mix_pan5` |
+| 133 | PAN 6 | `mix_pan6` |
+| 134 | PAN 7 | `mix_pan7` |
+| 135 | PAN 8 | `mix_pan8` |
+| 136 | DLY SEND 1 | `mix_snd1` |
+| 137 | DLY SEND 2 | `mix_snd2` |
+| 138 | DLY SEND 3 | `mix_snd3` |
+| 139 | DLY SEND 4 | `mix_snd4` |
+| 140 | DLY SEND 5 | `mix_snd5` |
+| 141 | DLY SEND 6 | `mix_snd6` |
+| 142 | DLY SEND 7 | `mix_snd7` |
+| 143 | DLY SEND 8 | `mix_snd8` |
+| 144 | MASTER | `mix_master` |
+| 146 | PRESET SLOT | `pr_slot` |
+| 156 | SOUND RND AMT | `rnd_amt` |
+| 157 | STEP RND AMT | `srnd_amt` |
+| 158 | TIMBRE | `timbre` |
+| 159 | MORPH | `morph` |
+| 163 | SUSTAIN | `sustain` |
+| 164 | VOICE CTRL 7 | `v7` |
+| 165 | VOICE CTRL 8 | `v8` |
+| 166 | VOICE CTRL 9 | `v9` |
+| 167 | VOICE CTRL 10 | `v10` |
+| 168 | VOICE CTRL 11 | `v11` |
+| 169 | VOICE CTRL 12 | `v12` |
+| 170 | VOICE CTRL 13 | `v13` |
+| 171 | VOICE CTRL 14 | `v14` |
+| 172 | VOICE CTRL 15 | `v15` |
+| 173 | VOICE CTRL 16 | `v16` |
+| 174 | VOICE CTRL 17 | `v17` |
+| 175 | VOICE CTRL 18 | `v18` |
+| 176 | VOICE CTRL 19 | `v19` |
+| 177 | VOICE CTRL 20 | `v20` |
+| 178 | VCF SUSTAIN | `vcf_sus` |
+| 179 | VCF RELEASE | `vcf_rel` |
+| 180 | CHAOS RATE | `chaos_rate` |
+| 181 | CHAOS WILD | `chaos_wild` |
+| 182 | CHAOS DEST | `chaos_dest` |
+| 183 | CHAOS | `chaos_depth` |
+| 184 | SHIFT FREQ | `shift_freq` |
+| 185 | SHIFT FEEDBACK | `shift_fb` |
+| 186 | SHIFT MODE | `shift_mode` |
+| 187 | SHIFT MIX | `shift_mix` |
+| 188 | CHAOS 1 | `mix_chs1` |
+| 189 | CHAOS 2 | `mix_chs2` |
+| 190 | CHAOS 3 | `mix_chs3` |
+| 191 | CHAOS 4 | `mix_chs4` |
+| 192 | CHAOS 5 | `mix_chs5` |
+| 193 | CHAOS 6 | `mix_chs6` |
+| 194 | CHAOS 7 | `mix_chs7` |
+| 195 | CHAOS 8 | `mix_chs8` |
+| 196 | SHIFT SEND 1 | `mix_shs1` |
+| 197 | SHIFT SEND 2 | `mix_shs2` |
+| 198 | SHIFT SEND 3 | `mix_shs3` |
+| 199 | SHIFT SEND 4 | `mix_shs4` |
+| 200 | SHIFT SEND 5 | `mix_shs5` |
+| 201 | SHIFT SEND 6 | `mix_shs6` |
+| 202 | SHIFT SEND 7 | `mix_shs7` |
+| 203 | SHIFT SEND 8 | `mix_shs8` |
+
+</details>
 
 ## Building
 

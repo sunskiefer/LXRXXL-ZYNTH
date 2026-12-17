@@ -550,3 +550,7 @@ fully down becomes SUSTAIN 100 %, anything else SUSTAIN 0). Tell us under Issues
 
 **Is it heavy on the CPU?** Eight tracks of the heaviest voices with UNISON, FM, SUB, NOISE, the delay and SHIFT is
 the worst case: see the README's Testing section. Lighter voices (ANALOG, CHIP, BAZZ, LXR TONE) cost far less.
+
+## MIDI control
+
+MIDI CC 20-35 move the first panel's Q-Links, and NRPN reaches every parameter by its fixed number, on any channel, with no MIDI Learn. The full table of numbers is in the README.
